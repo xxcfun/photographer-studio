@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-stone-700 antialiased font-sans;
+  }
+
+  ::selection {
+    @apply bg-film/30 text-stone-800;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl font-semibold text-stone-800 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-stone-400 text-sm sm:text-base mt-2 max-w-xl;
+  }
+
+  .card-flat {
+    @apply bg-white/80 border border-stone-100 rounded-card p-6 transition-colors duration-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-stone-800 text-cream text-sm font-medium rounded-soft hover:bg-stone-700 transition-colors duration-300;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-stone-300 text-stone-700 text-sm font-medium rounded-soft hover:border-stone-500 hover:text-stone-800 transition-colors duration-300;
+  }
+
+  .divider-line {
+    @apply h-px bg-stone-100 w-full;
+  }
+
+  .img-hover {
+    @apply transition-transform duration-500 ease-out group-hover:scale-[1.03];
+  }
+
+  .reveal-hidden {
+    @apply opacity-0 translate-y-6 pointer-events-none;
+  }
+
+  .reveal-visible {
+    @apply opacity-100 translate-y-0 pointer-events-auto transition-all duration-reveal ease-out;
+  }
+}
+
+/* 瀑布流画廊 */
+.masonry {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    column-count: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* 首屏轮播淡入 */
+@keyframes fadeHero {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-slide-active {
+  animation: fadeHero 1.2s ease-out forwards;
+}
